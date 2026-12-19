@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary scripts, logs, and QA artifacts
+*.log
+*.tmp
+*.bak
+*.mjs
+*screenshot*
+qa-*
+ecom-*
+
+# Environment files
+.env
+.env.*
+
+# Caches and dependencies
+node_modules/
+__pycache__/

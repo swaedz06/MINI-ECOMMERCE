@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA STORE — Everyday Essentials. Elevated.</title>
+  <meta
+    name="description"
+    content="NOVA STORE is a modern lifestyle and tech accessories mini e-commerce demonstration built with HTML5, CSS3, and Vanilla JavaScript."
+  >
+  <link rel="icon" href="assets/images/hero-essentials.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="NOVA STORE Home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">NOVA STORE</span>
+          <span class="brand-tagline">Everyday essentials. Elevated.</span>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#shop" class="nav-link">Shop</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="cart-open-btn"
+          class="cart-trigger"
+          aria-label="Open shopping cart"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-label">Cart</span>
+          <span id="cart-badge" class="cart-badge" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+          <span class="nav-toggle-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge">Everyday essentials. Elevated.</p>
+          <h1 id="hero-heading" class="hero-title">Find Your Everyday Essentials.</h1>
+          <p class="hero-description">
+            Thoughtfully designed tech accessories, minimalist desk tools, and everyday carry gear
+            crafted to bring clarity and calm to your workspace and routine.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn btn-primary">Shop Now</a>
+            <a href="#about" class="btn btn-secondary">Delivery Policy</a>
+          </div>
+          <ul class="hero-highlights" aria-label="Store highlights">
+            <li>Free delivery on orders ₹1,000+</li>
+            <li>Curated 10-item collection</li>
+            <li>Persistent local cart</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="assets/images/hero-essentials.svg"
+            alt="Minimalist arrangement of wireless headphones, mechanical keyboard, desk lamp, and insulated travel bottle"
+            width="520"
+            height="420"
+            class="hero-image"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Product Catalogue -->
+    <section id="shop" class="shop-section" aria-labelledby="shop-heading">
+      <div class="container">
+        <div id="categories" class="shop-header">
+          <div>
+            <p class="section-kicker">Catalogue</p>
+            <h2 id="shop-heading" class="section-title">Curated Collection</h2>
+          </div>
+          <p id="products-status" class="products-status" aria-live="polite"></p>
+        </div>
+
+        <div class="category-bar" role="group" aria-label="Filter products by category">
+          <button type="button" class="filter-btn is-active" data-category="All Products" aria-pressed="true">
+            All Products
+          </button>
+          <button type="button" class="filter-btn" data-category="Tech Accessories" aria-pressed="false">
+            Tech Accessories
+          </button>
+          <button type="button" class="filter-btn" data-category="Desk Essentials" aria-pressed="false">
+            Desk Essentials
+          </button>
+          <button type="button" class="filter-btn" data-category="Lifestyle" aria-pressed="false">
+            Lifestyle
+          </button>
+          <button type="button" class="filter-btn" data-category="Accessories" aria-pressed="false">
+            Accessories
+          </button>
+        </div>
+
+        <!-- Product cards are generated dynamically in script.js -->
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- About & Store Policy Section -->
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-card">
+          <p class="section-kicker">About NOVA STORE</p>
+          <h2 id="about-heading" class="section-title">Built for Focus &amp; Utility</h2>
+          <p class="about-copy">
+            NOVA STORE brings together reliable audio hardware, tactile input tools, organized
+            desk accessories, and durable carry pieces in a calm, distraction-free shopping
+            experience.
+          </p>
+          <p class="about-copy muted">
+            This storefront is a frontend e-commerce demonstration showcasing dynamic catalog
+            rendering, persistent browser cart state, live order calculations, and a simulated
+            checkout preview.
+          </p>
+        </div>
+
+        <div class="policy-grid" aria-label="Store features">
+          <article class="policy-card">
+            <h3>Transparent Delivery</h3>
+            <p>Orders of ₹1,000 or more qualify for free delivery. Orders under ₹1,000 carry a flat ₹49 fee.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Persistent Cart</h3>
+            <p>Your selected items and quantities are automatically saved in LocalStorage across page refreshes.</p>
+          </article>
+          <article class="policy-card">
+            <h3>Safe Demo Checkout</h3>
+            <p>Preview your itemized order summary without entering payment cards, bank details, or personal credentials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">NOVA STORE — Everyday essentials. Elevated.</p>
+        <p class="footer-note">Frontend Demo Storefront &middot; No real payments or orders processed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Cart Backdrop -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="region"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-drawer-title" class="cart-title">Your Cart</h2>
+        <p id="cart-item-summary" class="cart-subtitle">0 items</p>
+      </div>
+      <button
+        type="button"
+        id="cart-close-btn"
+        class="icon-close-btn"
+        aria-label="Close shopping cart"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div id="cart-body" class="cart-drawer-body">
+      <div id="cart-items" class="cart-items"></div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <p id="delivery-hint" class="delivery-hint"></p>
+
+      <dl class="cart-totals">
+        <div class="total-row">
+          <dt>Subtotal</dt>
+          <dd id="cart-subtotal">&#8377;0.00</dd>
+        </div>
+        <div class="total-row">
+          <dt>Delivery Fee</dt>
+          <dd id="cart-delivery">&#8377;0.00</dd>
+        </div>
+        <div class="total-row total-row--grand">
+          <dt>Grand Total</dt>
+          <dd id="cart-grand-total">&#8377;0.00</dd>
+        </div>
+      </dl>
+
+      <button type="button" id="checkout-open-btn" class="btn btn-primary btn-full" disabled>
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Native HTML Dialog Checkout Preview -->
+  <dialog id="checkout-dialog" class="checkout-dialog" closedby="any" aria-labelledby="checkout-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <div>
+          <p class="demo-banner">DEMO CHECKOUT &ndash; NO PAYMENT WILL BE TAKEN</p>
+          <h2 id="checkout-title" class="dialog-title">Order Summary Preview</h2>
+        </div>
+        <button
+          type="button"
+          id="checkout-close-btn"
+          class="icon-close-btn"
+          aria-label="Close checkout dialog"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div id="checkout-review-view">
+        <ul id="checkout-items" class="checkout-items"></ul>
+
+        <dl class="cart-totals checkout-totals">
+          <div class="total-row">
+            <dt>Subtotal</dt>
+            <dd id="checkout-subtotal">&#8377;0.00</dd>
+          </div>
+          <div class="total-row">
+            <dt>Delivery Fee</dt>
+            <dd id="checkout-delivery">&#8377;0.00</dd>
+          </div>
+          <div class="total-row total-row--grand">
+            <dt>Grand Total</dt>
+            <dd id="checkout-grand-total">&#8377;0.00</dd>
+          </div>
+        </dl>
+
+        <p class="checkout-disclaimer">
+          This preview simulates order confirmation locally. No card numbers, UPI details, or
+          real transactions are processed.
+        </p>
+
+        <div class="dialog-actions">
+          <button type="button" id="checkout-cancel-btn" class="btn btn-secondary">Close</button>
+          <button type="button" id="checkout-confirm-btn" class="btn btn-primary" autofocus>
+            Confirm Demo Order
+          </button>
+        </div>
+      </div>
+
+      <div id="checkout-success-view" class="checkout-success" hidden>
+        <div class="success-badge" aria-hidden="true">&#10003;</div>
+        <h3 class="success-title">Demo Order Confirmed</h3>
+        <p id="checkout-success-text" class="success-text">
+          Your demonstration order has been recorded locally and your cart has been cleared.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" id="checkout-done-btn" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast-live" class="toast-live" role="status" aria-live="polite"></div>
+</body>
+</html>
